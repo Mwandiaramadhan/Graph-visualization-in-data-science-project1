@@ -1,0 +1,32 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Data
+months = ['07/2019', '08/2019', '09/2019', '10/2019', '11/2019']
+searches = [50, 53, 59, 56, 62]
+direct = [39, 47, 42, 51, 51]
+social_media = [70, 80, 90, 87, 92]
+
+# Set bar width
+bar_width = 0.25
+x = np.arange(len(months))
+
+# Plot bars
+plt.bar(x - bar_width, searches, width=bar_width, label='Searches', color='#4A90E2')
+plt.bar(x, direct, width=bar_width, label='Direct', color='#D36B91')
+plt.bar(x + bar_width, social_media, width=bar_width, label='Social Media', color='#F5B800')
+
+# Labels and title
+plt.xlabel('Months', fontsize=12)
+plt.ylabel('Visitors (in thousands)', fontsize=12)
+plt.title('Visitors by Web Traffic Sources', fontsize=14, fontweight='bold')
+plt.xticks(x, months)
+plt.legend()
+
+# Grid and layout
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+plt.tight_layout()
+
+# Save figure
+plt.savefig("visitors_by_web_traffic_sources.png", dpi=300)
+plt.show()
